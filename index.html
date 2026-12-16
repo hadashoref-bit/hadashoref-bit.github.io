@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hadas Dahan</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZLL32YPS6S"></script>
+<script>
+var LI = "https://www.linkedin.com/in/hadas-dahan-46480b209/";
+var SOURCES = {
+  pm: "cv-pm",
+  creative: "cv-creative",
+  he: "cv-hebrew",
+  mail: "email-signature"
+};
+var s = new URLSearchParams(location.search).get("s");
+var src = SOURCES[s];
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+var cfg = {};
+if (src) {
+  cfg.page_location = location.origin + "/?utm_source=" + src + "&utm_medium=" + (s === "mail" ? "email" : "cv") + "&utm_campaign=linkedin";
+}
+gtag("config", "G-ZLL32YPS6S", cfg);
+var done = false;
+function go(){ if (!done) { done = true; location.replace(LI); } }
+gtag("event", "go_to_linkedin", { link_source: src || "other", event_callback: go, event_timeout: 1500 });
+setTimeout(go, 2000);
+</script>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding-top:20vh">
+<p>Taking you to Hadas Dahan's LinkedIn...</p>
+<p><a href="https://www.linkedin.com/in/hadas-dahan-46480b209/">Click here if nothing happens</a></p>
+</body>
+</html>
